@@ -4,9 +4,31 @@ import boosterSets from "../assets/img/booster_sets.mp4";
 import rottenCrops from "../assets/img/rotten_crops.mp4";
 import nextGens from "../assets/img/nextgens.png";
 import chunkCollector from "../assets/img/chunk_collector.mp4";
+import playerBillboard from "../assets/img/player_billboard.png";
 import itemSkins from "../assets/img/itemskins.jpeg";
 
-export const tabs = [
+import overviewVideo from "../../old/img/itemskins/plugin-preview.mp4";
+import physicalSkinVideo from "../../old/img/itemskins/physical-skin-preview.mp4";
+import physicalSkinPoster from "../../old/img/itemskins/physical_skin.png";
+
+interface WorkDemo {
+  id: number;
+  title: string;
+  video?: string;
+  img?: string;
+  tags: string[];
+  alt: string;
+  href: string;
+  description: string;
+}
+
+export interface WorkProject {
+  id: number;
+  title: string;
+  content: [WorkDemo, ...WorkDemo[]];
+}
+
+export const tabs: WorkProject[] = [
   {
     id: 1,
     title: "SaicoPvP's Mask",
@@ -31,8 +53,8 @@ export const tabs = [
         id: 2,
         title: "Player Billboard",
         tags: ["useful", "fun", "economy"],
-        img: "https://raw.githubusercontent.com/mdaffa48/muhammaddaffa.com/main/src/assets/img/player_billboard.png",
-        alt: "Youtube Short",
+        img: playerBillboard,
+        alt: "Player Billboard plugin preview",
         href: "",
         description:
           "A sophisticated billboard plugin that allows players to rent specific slots for promotional activities using in-game currency. With a built-in timer, players can effortlessly customize the display name and lore for their advertisements, enhancing the gaming experience.",
@@ -123,13 +145,24 @@ export const tabs = [
     content: [
       {
         id: 8,
-        title: "ItemSkins",
+        title: "Overview",
         tags: ["cosmetics", "eula friendly", "exciting", "unique"],
+        video: overviewVideo,
         img: itemSkins,
         alt: "ItemSkins plugin",
         href: "https://www.spigotmc.org/resources/itemskins-switch-your-items-texture.97459/",
         description:
           "ItemSkins is a revolutionary plugin that uses custom model data to provide a seamless and user-friendly experience for your players. This plugin works by manipulating the custom model data of items, which means that when a player changes the skin of an item, we can alter the custom model data to reflect that change, transferring data such as nbt tags, and enchantments to prevent data loss from the item.",
+      },
+      {
+        id: 9,
+        title: "Physical skins",
+        tags: ["cosmetics", "custom items"],
+        video: physicalSkinVideo,
+        img: physicalSkinPoster,
+        alt: "Applying a physical ItemSkins skin",
+        href: "https://www.spigotmc.org/resources/itemskins-switch-your-items-texture.97459/",
+        description: "Drag a physical skin onto a compatible item to apply it.",
       },
     ],
   },

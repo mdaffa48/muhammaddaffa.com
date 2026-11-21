@@ -1,48 +1,77 @@
 import { useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { tabs } from "../../data/data";
-import WorksMobileView from "../layouts/WorksMobileView";
-import WorksDesktopView from "../layouts/WorksDesktopView";
 
 export default function Works() {
-  const [activeTab, setActiveTab] = useState(tabs[0]);
-  const [counter, setCounter] = useState(0);
+  const [project, setProject] = useState(tabs[0]);
+  const [demoIndex, setDemoIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const demo = project.content[demoIndex];
 
-  const handleActiveTab = (id: number) => {
-    const tab = tabs.find((tab) => tab.id === id);
-    if (tab) {
-      setActiveTab(tab);
+  function selectProject(next: typeof project) {
+    if (next.id !== project.id) {
+      setProject(next);
+      setDemoIndex(0);
     }
-  };
-
-  const handlePrevTab = () => {
-    if (counter > 0) {
-      setCounter(counter - 1);
-      setActiveTab(tabs[counter - 1]);
-    }
-  };
-
-  const handleNextTab = () => {
-    if (counter < tabs.length - 1) {
-      setCounter(counter + 1);
-      setActiveTab(tabs[counter + 1]);
-    }
-  };
+  }
 
   return (
-    <main className="bg-[#131310] pt-20 pb-28 md:py-20 flex md:flex-col md:items-center md:justify-center w-full min-h-screen lg:p-0 relative">
-      <div className="back__btn absolute left-6 top-4">
-        <a href="/" className="text-white/85 flex items-center gap-2">
-          <p className="text-lg">&#x2190; back</p>
-        </a>
-      </div>
-
-      {/* Mobile */}
-      <WorksMobileView tabs={tabs} activeTab={activeTab} handleNextTab={handleNextTab} handlePrevTab={handlePrevTab} />
-
-      {/* Desktop */}
-      <WorksDesktopView tabs={tabs} activeTab={activeTab} handleActiveTab={handleActiveTab} />
-
-      <div className="contact__info absolute left-6 bottom-6 md:bottom-4 flex flex-col md:flex-row md:items-center gap-3">
+    <main className="relative flex min-h-screen flex-col justify-center gap-6 bg-[#131310] px-3 pb-6 pt-5 text-white sm:px-6 md:py-20">
+      <a href="/" className="self-start text-lg text-white/85 md:absolute md:left-6 md:top-4">← back</a>
+      <h1 className="sr-only">Selected work</h1>
+      <section className="mx-auto grid w-full max-w-screen-xl gap-5 rounded-lg bg-gradient-to-r from-[#0e474d] to-[#853637] p-4 md:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] md:gap-8 md:bg-gradient-to-br md:from-[#0A7E8A] md:from-10% md:to-[#f05c62] md:p-8">
+        <aside aria-label="Projects">
+          <ul className="unbounded hidden space-y-2 font-light md:block">
+            {tabs.map(tab => (
+              <li key={tab.id}>
+                <button type="button" aria-pressed={tab.id === project.id} onClick={() => selectProject(tab)}
+                  className={`relative min-h-11 text-left ${tab.id === project.id ? "table__label__active" : "text-white/85 hover:text-white"}`}>
+                  {tab.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <label className="block space-y-1 md:hidden">
+            <span className="text-sm">Project</span>
+            <select value={project.id} onChange={event => selectProject(tabs[event.target.selectedIndex])}
+              className="block min-h-11 w-full rounded-md border border-white/40 bg-[#183f43] px-3 text-lg">
+              {tabs.map(tab => <option key={tab.id} value={tab.id}>{tab.title}</option>)}
+            </select>
+          </label>
+        </aside>
+        <div className="min-w-0 space-y-4">
+          <h2 className="unbounded hidden text-3xl font-bold md:block">{project.title}</h2>
+          {project.content.length > 1 && (
+            <fieldset className="flex min-w-0 flex-wrap gap-x-6 border-b border-white/40">
+              <legend className="sr-only">{project.title} demos</legend>
+              {project.content.map((entry, index) => (
+                <label key={entry.id} className="relative cursor-pointer">
+                  <input type="radio" name="work-demo" checked={demoIndex === index} onChange={() => setDemoIndex(index)} className="peer sr-only" />
+                  <span className="inline-flex min-h-11 items-center border-b-[3px] border-transparent peer-checked:border-white peer-checked:font-bold peer-focus-visible:outline peer-focus-visible:outline-2">
+                    {entry.title}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <figure className="aspect-video overflow-hidden rounded-lg bg-[#131310]">
+            {demo.video ? (
+              <video key={demo.video} src={demo.video} poster={demo.img} aria-label={demo.alt} controls muted playsInline loop
+                preload="metadata" autoPlay={!reduceMotion && project.content.length === 1} className="size-full object-contain" />
+            ) : (
+              <img src={demo.img} alt={demo.alt} className="size-full object-contain" />
+            )}
+          </figure>
+          <div className="space-y-2 rounded-md bg-black/45 p-4">
+            <p className="max-w-prose">{demo.description}</p>
+            <ul aria-label="Tags" className="flex flex-wrap gap-x-3 text-sm text-white/90">
+              {demo.tags.map(tag => <li key={tag}>{tag}</li>)}
+            </ul>
+            {demo.href && <a href={demo.href} target="_blank" rel="noopener noreferrer" className="inline-block underline">See more about {project.title}</a>}
+          </div>
+        </div>
+      </section>
+      <div className="contact__info md:ml-0 flex flex-col md:flex-row md:items-center gap-3">
       <figure className="flex items-center text-white/85 text-lg gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
               <path fill="currentColor" d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm3.519 0L12 11.671L18.481 6zM20 7.329l-7.341 6.424a1 1 0 0 1-1.318 0L4 7.329V18h16z" />

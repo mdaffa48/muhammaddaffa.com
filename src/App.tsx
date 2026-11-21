@@ -41,14 +41,7 @@ function App() {
           <h2 className="manrope text-white text-xl md:text-2xl font-light tracking-wider">java developer</h2>
         </div>
         <div className="buttons flex flex-wrap items-center justify-center gap-4 px-4 sm:gap-6">
-          <span className="group relative inline-flex">
-            <button type="button" disabled aria-describedby="works-tooltip" className="min-h-11 cursor-not-allowed rounded-full border border-white/40 px-4 py-1 text-lg font-semibold text-white/40">
-              works
-            </button>
-            <span id="works-tooltip" role="tooltip" className="pointer-events-none invisible absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/20 bg-[#131310] px-3 py-2 text-sm text-white opacity-0 transition-opacity group-hover:visible group-hover:opacity-100">
-              work in progress
-            </span>
-          </span>
+          <MagneticLink href="/works">works</MagneticLink>
           <MagneticLink href="/resume">resume</MagneticLink>
           <MagneticLink href="https://blocksmith.studio" target="_blank" rel="noopener noreferrer">blocksmith</MagneticLink>
         </div>

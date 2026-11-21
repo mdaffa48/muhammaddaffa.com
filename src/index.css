@@ -128,3 +128,17 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 } */
+
+:where(a, button, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit {
+    animation-play-state: paused;
+  }
+  .table__label__active::after {
+    animation: none;
+  }
+}

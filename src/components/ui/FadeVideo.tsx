@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { motion, Variants } from "framer-motion";
+import { motion, useReducedMotion, Variants } from "framer-motion";
 
 type FadeVideoProps = {
   className?: string;
@@ -25,6 +25,7 @@ export function FadeVideo({
   autoPlay = false,
   loop = false,
 }: FadeVideoProps) {
+  const reduceMotion = useReducedMotion();
   const directionOffset = useMemo(() => {
     const map = { up: 10, down: -10, left: -10, right: 10 };
     return map[direction];
@@ -54,7 +55,7 @@ export function FadeVideo({
 
   return (
     <motion.div initial="hidden" animate="show" variants={FADE_ANIMATION_VARIANTS} className={className}>
-      <motion.video src={src} poster={poster} controls={controls} autoPlay={autoPlay} loop={loop} className={className} muted style={{ width: "100%", height: "100%", objectFit: "cover", translateY: directionOffset }} />
+      <motion.video src={src} poster={poster} controls={controls} playsInline preload="metadata" autoPlay={autoPlay && !reduceMotion} loop={loop} className={className} muted style={{ width: "100%", height: "100%", objectFit: "cover", translateY: directionOffset }} />
     </motion.div>
   );
 }

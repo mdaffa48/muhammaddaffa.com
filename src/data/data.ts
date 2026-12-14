@@ -1,3 +1,17 @@
+import showcaseVideo from "../assets/zweapon/showcase.mp4";
+import showcasePoster from "../assets/zweapon/showcase.webp";
+import combatVideo from "../assets/zweapon/combat.mp4";
+import combatPoster from "../assets/zweapon/combat.webp";
+import minigunVideo from "../assets/zweapon/minigun.mp4";
+import minigunPoster from "../assets/zweapon/minigun.webp";
+import ak47Video from "../assets/zweapon/ak47.mp4";
+import ak47Poster from "../assets/zweapon/ak47.webp";
+import medicalVideo from "../assets/zweapon/medical.mp4";
+import medicalPoster from "../assets/zweapon/medical.webp";
+import survivalVideo from "../assets/zweapon/survival.mp4";
+import survivalPoster from "../assets/zweapon/survival.webp";
+import progressionVideo from "../assets/zweapon/progression.mp4";
+import progressionPoster from "../assets/zweapon/progression.webp";
 import fullMap from "../assets/minepiece/east-blue.mp4";
 import fullMapPoster from "../assets/minepiece/east-blue.webp";
 import minimap from "../assets/minepiece/minimap.mp4";
@@ -37,6 +51,89 @@ export interface WorkProject {
 }
 
 export const tabs: WorkProject[] = [
+  {
+    id: 10,
+    title: "ZWeapon",
+    content: [
+      {
+        id: 14,
+        title: "Weapon showcase",
+        video: showcaseVideo,
+        img: showcasePoster,
+        tags: ["3D models", "first person", "animation"],
+        alt: "Four first-person models appear in an overgrown warehouse courtyard.",
+        href: "",
+        description:
+          "The character switches between four custom models. Watch how the hands change position during the inspection animation.",
+      },
+      {
+        id: 15,
+        title: "Combat animations",
+        video: combatVideo,
+        img: combatPoster,
+        tags: ["animation", "first person", "3D models"],
+        alt: "First-person AK-47 inspection and reload animations followed by a shotgun reload.",
+        href: "",
+        description:
+          "The AK-47 inspection and reload play in one continuous shot. The shotgun animation repeats for each shell.",
+      },
+      {
+        id: 19,
+        title: "Minigun",
+        video: minigunVideo,
+        img: minigunPoster,
+        tags: ["gameplay", "animation", "sound design"],
+        alt: "First-person gameplay shows the minigun spinning up and firing in a warehouse courtyard.",
+        href: "",
+        description:
+          "The barrels spin up before the first burst. Unmute the clip to hear the motor wind down between bursts.",
+      },
+      {
+        id: 20,
+        title: "AK-47",
+        video: ak47Video,
+        img: ak47Poster,
+        tags: ["gameplay", "animation", "sound design"],
+        alt: "First-person view of the AK-47 firing in a warehouse courtyard as casings fly past the camera.",
+        href: "",
+        description:
+          "The player empties a full magazine in one continuous burst. Each of the 29 shots has a matching sound cue.",
+      },
+      {
+        id: 16,
+        title: "Medical items",
+        video: medicalVideo,
+        img: medicalPoster,
+        tags: ["animation", "medical items", "survival"],
+        alt: "The player uses an antidote and wraps a military bandage around their arm.",
+        href: "",
+        description:
+          "An antidote animation leads into a military bandage wrap. The roll gets smaller as each layer appears on the character’s arm.",
+      },
+      {
+        id: 17,
+        title: "Survival effects",
+        video: survivalVideo,
+        img: survivalPoster,
+        tags: ["infection", "status effects", "survival"],
+        alt: "A green border fades from the screen as an infection suppressant takes effect.",
+        href: "",
+        description:
+          "The green border signals infection. A suppressant pauses its progression for three minutes, giving the player time to find a cure.",
+      },
+      {
+        id: 18,
+        title: "Item progression",
+        video: progressionVideo,
+        img: progressionPoster,
+        tags: ["inventory", "rarity", "progression"],
+        alt: "Inventory tooltips compare five rarity tiers with sample XP and ascension stars.",
+        href: "",
+        description:
+          "Compare Common through Mythic items. Each tooltip shows rolled stats alongside sample levels, XP and ascension stars.",
+      },
+    ],
+  },
   {
     id: 9,
     title: "Minepiece",

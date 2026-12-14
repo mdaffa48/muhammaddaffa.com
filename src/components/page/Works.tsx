@@ -57,7 +57,7 @@ export default function Works() {
           <figure className="aspect-video overflow-hidden rounded-lg bg-[#131310]">
             {demo.video ? (
               <video key={demo.video} src={demo.video} poster={demo.img} aria-label={demo.alt} controls muted playsInline loop
-                preload="metadata" autoPlay={!reduceMotion && project.content.length === 1} className="size-full object-contain" />
+                preload={demo.img ? "none" : "metadata"} autoPlay={!reduceMotion && project.content.length === 1} className="size-full object-contain" />
             ) : (
               <img src={demo.img} alt={demo.alt} className="size-full object-contain" />
             )}

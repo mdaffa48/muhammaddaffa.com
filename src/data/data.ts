@@ -1,3 +1,11 @@
+import fullMap from "../assets/minepiece/east-blue.mp4";
+import fullMapPoster from "../assets/minepiece/east-blue.webp";
+import minimap from "../assets/minepiece/minimap.mp4";
+import minimapPoster from "../assets/minepiece/minimap.webp";
+import dialogue from "../assets/minepiece/dialogue.mp4";
+import dialoguePoster from "../assets/minepiece/dialogue.webp";
+import questLog from "../assets/minepiece/quest-log.mp4";
+import questLogPoster from "../assets/minepiece/quest-log.webp";
 import saicoMask from "../assets/img/saico_mask.mp4";
 import pets from "../assets/img/pets.mp4";
 import boosterSets from "../assets/img/booster_sets.mp4";
@@ -29,6 +37,56 @@ export interface WorkProject {
 }
 
 export const tabs: WorkProject[] = [
+  {
+    id: 9,
+    title: "Minepiece",
+    content: [
+      {
+        id: 10,
+        title: "Fullscreen map",
+        video: fullMap,
+        img: fullMapPoster,
+        tags: ["exploration", "maps", "multiplayer"],
+        alt: "The East Blue map pans to a fog-covered island and zooms in on player heads around Fuchsia.",
+        href: "",
+        description:
+          "Pan across East Blue to find an island hidden in the fog. Zoom in on Fuchsia and each nearby player appears as a head on the map.",
+      },
+      {
+        id: 11,
+        title: "Minimap",
+        video: minimap,
+        img: minimapPoster,
+        tags: ["navigation", "HUD", "multiplayer"],
+        alt: "The circular minimap tracks movement through Fuchsia and shows nearby players.",
+        href: "",
+        description:
+          "The minimap follows you through Fuchsia. A moving arrow shows which way you’re facing, and dots mark other players nearby.",
+      },
+      {
+        id: 12,
+        title: "NPC dialogue",
+        video: dialogue,
+        img: dialoguePoster,
+        tags: ["dialogue", "pixel art", "RPG"],
+        alt: "Nami spots a channel through the reef and responds when the player offers to take the helm.",
+        href: "",
+        description:
+          "Nami has spotted a way through the reef. Her portrait stays beside the conversation as the text appears, then your choice of reply determines what she says next.",
+      },
+      {
+        id: 13,
+        title: "QuestDialog",
+        video: questLog,
+        img: questLogPoster,
+        tags: ["quests", "progress", "RPG"],
+        alt: "The quest log switches between Main, Side, and Daily quests and filters them by progress.",
+        href: "",
+        description:
+          "Switch between Main, Side, and Daily quests to check individual objectives. Filter the list to see what’s still in progress or revisit completed quests.",
+      },
+    ],
+  },
   {
     id: 1,
     title: "SaicoPvP's Mask",

@@ -18,34 +18,53 @@
   font-style: normal;
 }
 
-.table__label__active {
-  transition: all 0.3s;
+.work-directory {
+  --row-height: 2.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(203 213 225 / 40%) transparent;
+  color-scheme: dark;
 }
 
-.table__label__active::after {
+@media (min-width: 768px) {
+  .work-directory {
+    --row-height: 2.25rem;
+  }
+}
+
+.work-directory > li > button:not([aria-expanded]) {
+  padding-left: 2rem;
+}
+
+.work-branch {
+  margin-left: 16px;
+  padding-left: 16px;
+}
+
+.work-branch > li {
+  position: relative;
+}
+
+.work-branch > li::before,
+.work-branch > li::after {
   content: "";
-  display: block;
   position: absolute;
-  left: 0;
-  width: 0%;
-  height: 3px;
-  border-radius: 10px;
-  background-color: white;
-  animation: showLine 0.3s;
+  left: -16px;
+  background: rgb(203 213 225 / 30%);
 }
 
-.table__label__active:after {
-  width: 70%;
-  transition: all 0.3s;
+.work-branch > li::before {
+  width: 1px;
+  height: 100%;
 }
 
-@keyframes showLine {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 70%;
-  }
+.work-branch > li:last-child::before {
+  height: calc(var(--row-height) / 2);
+}
+
+.work-branch > li::after {
+  top: calc(var(--row-height) / 2);
+  width: 13px;
+  height: 1px;
 }
 
 @layer utilities {
@@ -137,8 +156,5 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .animate-orbit {
     animation-play-state: paused;
-  }
-  .table__label__active::after {
-    animation: none;
   }
 }

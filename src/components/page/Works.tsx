@@ -1,74 +1,195 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { clsx } from "clsx";
 import { useReducedMotion } from "framer-motion";
-import { tabs } from "../../data/data";
+import { tabs, type WorkDemo, type WorkProject } from "../../data/data";
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8"
+      className={clsx("size-4 shrink-0 motion-safe:transition-transform", open && "rotate-90")}>
+      <path d="m6 3.5 4.5 4.5L6 12.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+interface DirectoryRowProps {
+  title: string;
+  current: boolean;
+  expanded?: boolean;
+  image?: boolean;
+  onSelect: () => void;
+}
+
+function DirectoryRow({ title, current, expanded, image, onSelect }: DirectoryRowProps) {
+  return (
+    <button type="button" aria-current={current || undefined} aria-expanded={expanded} onClick={onSelect}
+      className={clsx("flex h-[var(--row-height)] w-full items-center gap-2 rounded-md px-2 text-left text-[15px] leading-5",
+        current ? "bg-teal-200/15 font-bold text-teal-100 ring-1 ring-inset ring-teal-200/20"
+          : "text-white/80 hover:bg-white/10 hover:text-white",
+        expanded && !current && "font-bold text-white")}>
+      {expanded !== undefined ? (
+        <>
+          <Chevron open={expanded} />
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"
+            className={clsx("size-[18px] shrink-0", expanded || current ? "text-teal-200" : "text-slate-400")}>
+            <path d={expanded
+              ? "M2 5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2H6a2 2 0 0 0-2 1.6L2 18zM6 10h18l-2.5 9a2 2 0 0 1-2 1.5H3z"
+              : "M2 5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"} />
+          </svg>
+        </>
+      ) : (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+          className="size-[18px] shrink-0 opacity-80">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          {image ? <path d="m4 17 5-6 4 4 3-3 5 5M16 8h2" /> : <path d="m10 9 5 3-5 3z" fill="currentColor" strokeLinejoin="round" />}
+        </svg>
+      )}
+      {title}
+    </button>
+  );
+}
 
 export default function Works() {
   const [project, setProject] = useState(tabs[0]);
-  const [demoIndex, setDemoIndex] = useState(0);
+  const [{ demo, playId }, setSelection] = useState({ demo: project.content[0], playId: 0 });
+  const [expanded, setExpanded] = useState(true);
+  const [openFolder, setOpenFolder] = useState<WorkDemo | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const autoplayMuted = useRef(false);
+  const sound = useRef({ muted: false, volume: 1 });
   const reduceMotion = useReducedMotion();
-  const demo = project.content[demoIndex];
+  const parent = project.content.find(entry => entry.folder?.demos.includes(demo));
 
-  function selectProject(next: typeof project) {
-    if (next.id !== project.id) {
-      setProject(next);
-      setDemoIndex(0);
+  useLayoutEffect(() => {
+    const video = player.current;
+    if (!video || !demo.hasAudio || (!playId && reduceMotion)) return;
+
+    autoplayMuted.current = false;
+    video.volume = sound.current.volume;
+    video.muted = sound.current.muted;
+    video.play().catch(error => {
+      if (error.name === "NotAllowedError" && player.current === video && !video.muted) {
+        autoplayMuted.current = true;
+        video.muted = true;
+        return video.play();
+      }
+      throw error;
+    }).catch(error => {
+      if (error.name !== "AbortError" && error.name !== "NotAllowedError") console.error(error);
+    });
+  }, [demo, playId, reduceMotion]);
+
+  function closeMobileDirectory() {
+    if (mobileOpen) {
+      setMobileOpen(false);
+      mobileToggle.current?.focus();
     }
   }
 
+  function showDemo(next: WorkDemo) {
+    setSelection(previous => ({ demo: next, playId: previous.playId + 1 }));
+  }
+
+  function selectProject(next: WorkProject) {
+    const opening = next !== project || !expanded;
+    setExpanded(opening);
+    if (opening || next.content.length === 1) {
+      setProject(next);
+      setOpenFolder(null);
+      showDemo(next.content[0]);
+    }
+    if (next.content.length === 1) closeMobileDirectory();
+  }
+
+  function selectEntry(entry: WorkDemo, parentEntry?: WorkDemo) {
+    if (!entry.folder) {
+      setOpenFolder(parentEntry ?? null);
+      showDemo(entry);
+      return closeMobileDirectory();
+    }
+    setOpenFolder(openFolder === entry ? null : entry);
+    if (openFolder !== entry) showDemo(entry);
+  }
+
   return (
-    <main className="relative flex min-h-screen flex-col justify-center gap-6 bg-[#131310] px-3 pb-6 pt-5 text-white sm:px-6 md:py-20">
+    <main className="relative flex min-h-screen flex-col md:justify-center gap-6 bg-[#131310] px-3 pb-6 pt-5 text-white sm:px-6 md:py-20">
       <a href="/" className="self-start text-lg text-white/85 md:absolute md:left-6 md:top-4">← back</a>
       <h1 className="sr-only">Selected work</h1>
-      <section className="mx-auto grid w-full max-w-screen-xl gap-5 rounded-lg bg-gradient-to-r from-[#0e474d] to-[#853637] p-4 md:grid-cols-[minmax(11rem,15rem)_minmax(0,1fr)] md:gap-8 md:bg-gradient-to-br md:from-[#0A7E8A] md:from-10% md:to-[#f05c62] md:p-8">
-        <aside aria-label="Projects">
-          <ul className="unbounded hidden space-y-2 font-light md:block">
-            {tabs.map(tab => (
-              <li key={tab.id}>
-                <button type="button" aria-pressed={tab.id === project.id} onClick={() => selectProject(tab)}
-                  className={`relative min-h-11 text-left ${tab.id === project.id ? "table__label__active" : "text-white/85 hover:text-white"}`}>
-                  {tab.title}
-                </button>
-              </li>
-            ))}
+      <section className="mx-auto grid w-full max-w-screen-xl gap-5 rounded-lg bg-gradient-to-r from-[#0e474d] to-[#853637] p-4 md:grid-cols-[17.75rem_minmax(0,1fr)] md:bg-gradient-to-br md:from-[#0A7E8A] md:from-10% md:to-[#f05c62] lg:gap-8 lg:p-8">
+        <nav aria-label="Projects" className="manrope flex min-w-0 flex-col rounded-lg bg-[#10191e]/90 shadow-sm md:min-h-96">
+          <div className="hidden px-4 py-3 text-sm font-bold md:block">Projects</div>
+          <button type="button" ref={mobileToggle} aria-expanded={mobileOpen} aria-controls="projects"
+            onClick={() => setMobileOpen(!mobileOpen)} className="flex items-center justify-between px-4 py-3 font-bold md:hidden">
+            Projects <Chevron open={mobileOpen} />
+          </button>
+          <ul id="projects" className={clsx("work-directory max-h-[60dvh] overflow-y-auto border-t border-white/10 p-2 md:block md:max-h-none md:flex-1 md:basis-0", !mobileOpen && "hidden")}>
+            {tabs.map(tab => {
+              const active = tab === project;
+              const single = tab.content.length === 1;
+              const open = active && expanded && !single;
+              return (
+                <li key={tab.id}>
+                  <DirectoryRow title={tab.title} current={active && !open} image={!tab.content[0].video}
+                    expanded={single ? undefined : open} onSelect={() => selectProject(tab)} />
+                  {open && (
+                    <ul className="work-branch">
+                      {tab.content.map(entry => (
+                        <li key={entry.id}>
+                          <DirectoryRow title={entry.folder?.title ?? entry.title} image={!entry.video}
+                            current={entry === demo || (entry === parent && openFolder !== entry)}
+                            expanded={entry.folder && openFolder === entry} onSelect={() => selectEntry(entry)} />
+                          {entry.folder && openFolder === entry && (
+                            <ul className="work-branch">
+                              {entry.folder.demos.map(child => (
+                                <li key={child.id}>
+                                  <DirectoryRow title={child.title} current={child === demo} image={!child.video}
+                                    onSelect={() => selectEntry(child, entry)} />
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
-          <label className="block space-y-1 md:hidden">
-            <span className="text-sm">Project</span>
-            <select value={project.id} onChange={event => selectProject(tabs[event.target.selectedIndex])}
-              className="block min-h-11 w-full rounded-md border border-white/40 bg-[#183f43] px-3 text-lg">
-              {tabs.map(tab => <option key={tab.id} value={tab.id}>{tab.title}</option>)}
-            </select>
-          </label>
-        </aside>
+        </nav>
         <div className="min-w-0 space-y-4">
-          <h2 className="unbounded hidden text-3xl font-bold md:block">{project.title}</h2>
-          {project.content.length > 1 && (
-            <fieldset className="flex min-w-0 flex-wrap gap-x-6 border-b border-white/40">
-              <legend className="sr-only">{project.title} demos</legend>
-              {project.content.map((entry, index) => (
-                <label key={entry.id} className="relative cursor-pointer">
-                  <input type="radio" name="work-demo" checked={demoIndex === index} onChange={() => setDemoIndex(index)} className="peer sr-only" />
-                  <span className="inline-flex min-h-11 items-center border-b-[3px] border-transparent peer-checked:border-white peer-checked:font-bold peer-focus-visible:outline peer-focus-visible:outline-2">
-                    {entry.title}
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-          )}
+          <h2 className="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-live="polite">
+            <span className="unbounded text-xl font-bold lg:text-3xl">{project.title}</span>
+            {project.content.length > 1 && (
+              <span className="manrope inline-flex items-center gap-2 font-semibold">
+                <span className="text-white/60">/</span>
+                {parent && <>{parent.folder?.title} <span className="text-white/60">/</span></>}
+                {demo.title}
+              </span>
+            )}
+            {demo.href && <a href={demo.href} target="_blank" rel="noopener noreferrer" className="ml-auto text-sm underline">View on SpigotMC</a>}
+          </h2>
           <figure className="aspect-video overflow-hidden rounded-lg bg-[#131310]">
             {demo.video ? (
-              <video key={demo.video} src={demo.video} poster={demo.img} aria-label={demo.alt} controls muted playsInline loop
-                preload={demo.img ? "none" : "metadata"} autoPlay={!reduceMotion && project.content.length === 1} className="size-full object-contain" />
+              <video ref={player} key={playId} src={demo.video} poster={demo.img} aria-label={demo.alt} controls playsInline loop
+                muted={!demo.hasAudio} autoPlay={!demo.hasAudio && (playId > 0 || !reduceMotion)}
+                onVolumeChange={event => {
+                  if (!demo.hasAudio) return;
+                  const { muted, volume } = event.currentTarget;
+                  if (autoplayMuted.current && muted) return;
+                  autoplayMuted.current = false;
+                  sound.current = { muted, volume };
+                }}
+                className="size-full object-contain" />
             ) : (
               <img src={demo.img} alt={demo.alt} className="size-full object-contain" />
             )}
           </figure>
-          <div className="space-y-2 rounded-md bg-black/45 p-4">
-            <p className="max-w-prose">{demo.description}</p>
-            <ul aria-label="Tags" className="flex flex-wrap gap-x-3 text-sm text-white/90">
-              {demo.tags.map(tag => <li key={tag}>{tag}</li>)}
-            </ul>
-            {demo.href && <a href={demo.href} target="_blank" rel="noopener noreferrer" className="inline-block underline">See more about {project.title}</a>}
-          </div>
+          <ul aria-label="Tags" className="flex flex-wrap gap-x-3 rounded-md bg-black/45 p-4 text-sm text-white/90">
+            {demo.tags.map(tag => <li key={tag}>{tag}</li>)}
+          </ul>
         </div>
       </section>
       <div className="contact__info md:ml-0 flex flex-col md:flex-row md:items-center gap-3">

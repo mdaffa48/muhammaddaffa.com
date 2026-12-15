@@ -4,6 +4,8 @@ import inspectVideo from "../assets/zweapon/inspect.mp4";
 import inspectPoster from "../assets/zweapon/inspect.webp";
 import reloadVideo from "../assets/zweapon/reload.mp4";
 import reloadPoster from "../assets/zweapon/reload.webp";
+import walkingVideo from "../assets/zweapon/walking.mp4";
+import walkingPoster from "../assets/zweapon/walking.webp";
 import medicalVideo from "../assets/zweapon/medical.mp4";
 import medicalPoster from "../assets/zweapon/medical.webp";
 import progressionVideo from "../assets/zweapon/progression.mp4";
@@ -80,6 +82,16 @@ export const tabs: WorkProject[] = [
         img: reloadPoster,
         tags: ["animation", "3D models", "sound design"],
         alt: "Seven reload animations, including a revolver, a shotgun with individual shells and a flamethrower.",
+        href: "",
+      },
+      {
+        id: 22,
+        title: "Walking",
+        video: walkingVideo,
+        hasAudio: true,
+        img: walkingPoster,
+        tags: ["animation", "first person", "movement"],
+        alt: "The player walks down a city street, sprints, jumps over a striped barrier and keeps running after landing.",
         href: "",
       },
       {

@@ -58,17 +58,21 @@ export default function Works() {
   const mobileToggle = useRef<HTMLButtonElement>(null);
   const player = useRef<HTMLVideoElement>(null);
   const autoplayMuted = useRef(false);
-  const sound = useRef({ muted: false, volume: 1 });
+  const sound = useRef({ muted: false, volume: 0.1 });
   const reduceMotion = useReducedMotion();
   const parent = project.content.find(entry => entry.folder?.demos.includes(demo));
 
   useLayoutEffect(() => {
     const video = player.current;
-    if (!video || !demo.hasAudio || (!playId && reduceMotion)) return;
+    if (!video) return;
+
+    video.volume = sound.current.volume;
+    if (!demo.hasAudio) return;
 
     autoplayMuted.current = false;
-    video.volume = sound.current.volume;
     video.muted = sound.current.muted;
+    if (!playId && reduceMotion) return;
+
     video.play().catch(error => {
       if (error.name === "NotAllowedError" && player.current === video && !video.muted) {
         autoplayMuted.current = true;

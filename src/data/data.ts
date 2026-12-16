@@ -8,6 +8,8 @@ import walkingVideo from "../assets/zweapon/walking.mp4";
 import walkingPoster from "../assets/zweapon/walking.webp";
 import medicalVideo from "../assets/zweapon/medical.mp4";
 import medicalPoster from "../assets/zweapon/medical.webp";
+import utilityVideo from "../assets/zweapon/utility.mp4";
+import utilityPoster from "../assets/zweapon/utility.webp";
 import progressionVideo from "../assets/zweapon/progression.mp4";
 import progressionPoster from "../assets/zweapon/progression.webp";
 import fullMap from "../assets/minepiece/east-blue.mp4";
@@ -102,6 +104,15 @@ export const tabs: WorkProject[] = [
         img: medicalPoster,
         tags: ["animation", "medical items", "survival"],
         alt: "The character wraps a military bandage, uses an antidote and takes infection suppressant pills.",
+        href: "",
+      },
+      {
+        id: 23,
+        title: "Utility Items Animation",
+        video: utilityVideo,
+        img: utilityPoster,
+        tags: ["animation", "first person", "utility items"],
+        alt: "Five first-person utility item animations show the character’s hands against a stone courtyard.",
         href: "",
       },
       {
